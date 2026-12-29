@@ -1,3 +1,4 @@
+
 import { controlDb, ensureSchema } from "@/lib/db";
 import { ProjectsManager } from "@/components/projects-manager";
 
@@ -10,31 +11,44 @@ type ProjectRow = {
   created_at: Date | string;
 };
 
+type DatabaseRow = {
+  id: string;
+  name: string;
+};
+
+type LinkRow = {
+  database_id: string;
+  project_id: string;
+};
+
 export default async function Projects() {
   await ensureSchema();
 
   const sql = controlDb();
 
-  const [projects, dbs, links] = await Promise.all([
-    sql`
-      SELECT id, name, description, created_at
-      FROM jc_projects
-      ORDER BY created_at DESC
-    `,
-    sql`
-      SELECT id, name
-      FROM jc_databases
-      ORDER BY name
-    `,
-    sql`
-      SELECT database_id, project_id
-      FROM jc_database_projects
-    `,
-  ]);
+  const [projectsResult, databasesResult, linksResult] =
+    await Promise.all([
+      sql`
+        SELECT id, name, description, created_at
+        FROM jc_projects
+        ORDER BY created_at DESC
+      `,
+      sql`
+        SELECT id, name
+        FROM jc_databases
+        ORDER BY name
+      `,
+      sql`
+        SELECT database_id, project_id
+        FROM jc_database_projects
+      `,
+    ]);
 
-  const projectRows = projects as unknown as ProjectRow[];
+  const projects = projectsResult as unknown as ProjectRow[];
+  const databases = databasesResult as unknown as DatabaseRow[];
+  const links = linksResult as unknown as LinkRow[];
 
-  const formattedProjects = projectRows.map((project) => ({
+  const formattedProjects = projects.map((project) => ({
     id: project.id,
     name: project.name,
     description: project.description ?? "",
@@ -47,9 +61,7 @@ export default async function Projects() {
         Organisation
       </p>
 
-      <h1 className="mt-2 text-3xl font-semibold">
-        Projects
-      </h1>
+      <h1 className="mt-2 text-3xl font-semibold">Projects</h1>
 
       <p className="mt-2 mb-7 text-sm muted">
         Group your databases by application or workload.
@@ -57,7 +69,7 @@ export default async function Projects() {
 
       <ProjectsManager
         projects={formattedProjects}
-        databases={dbs}
+        databases={databases}
         links={links}
       />
     </div>

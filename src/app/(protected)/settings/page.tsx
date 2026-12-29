@@ -1,0 +1,2 @@
+import { SettingsForm } from "@/components/settings-form";
+export default function Settings(){return <div className="max-w-2xl"><p className="text-xs uppercase tracking-[.2em] text-[#B5E66A]">Workspace</p><h1 className="mt-2 text-3xl font-semibold">Settings</h1><p className="mt-2 mb-7 text-sm muted">Manage the master password and security preferences.</p><SettingsForm/></div>}

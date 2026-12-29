@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server"; import { requireAuth } from "@/lib/auth"; import { ensureSchema,controlDb } from "@/lib/db";
+export async function DELETE(_:Request,{params}:{params:Promise<{id:string}>}){try{await requireAuth();await ensureSchema();const {id}=await params;await controlDb()`DELETE FROM jc_projects WHERE id=${id}`;return NextResponse.json({ok:true});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Delete failed."},{status:400});}}

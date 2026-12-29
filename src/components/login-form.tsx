@@ -1,0 +1,8 @@
+"use client";
+import { useState } from "react";
+import { Eye, EyeOff, LockKeyhole, ArrowRight } from "lucide-react";
+export function LoginForm() {
+ const [password,setPassword]=useState(""); const [show,setShow]=useState(false); const [error,setError]=useState(""); const [busy,setBusy]=useState(false);
+ async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{const r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});const d=await r.json();if(!r.ok)throw new Error(d.error||"Unable to sign in.");location.href="/dashboard";}catch(x){setError(x instanceof Error?x.message:"Login failed.");}finally{setBusy(false);}}
+ return <form onSubmit={submit} className="space-y-4"><label className="block text-sm font-medium">Master password</label><div className="relative"><LockKeyhole className="absolute left-3 top-3.5 h-4 w-4 text-[#A5AA9A]"/><input className="field pl-10 pr-11" type={show?"text":"password"} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter master password" required/><button type="button" onClick={()=>setShow(!show)} className="absolute right-3 top-3 text-[#A5AA9A]">{show?<EyeOff size={17}/>:<Eye size={17}/>}</button></div>{error&&<p className="text-sm text-red-400">{error}</p>}<button disabled={busy||!password} className="btn btn-primary w-full disabled:opacity-50">{busy?"Verifying…":"Unlock J-CLOUD"}<ArrowRight size={16}/></button></form>;
+}

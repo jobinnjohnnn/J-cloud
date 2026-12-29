@@ -1,0 +1,3 @@
+import { NextResponse } from "next/server"; import { requireAuth } from "@/lib/auth"; import { ensureSchema,controlDb } from "@/lib/db"; import { decrypt } from "@/lib/crypto";
+export const runtime="nodejs";
+export async function GET(_:Request,{params}:{params:Promise<{id:string}>}){try{await requireAuth();await ensureSchema();const {id}=await params;const rows=await controlDb()`SELECT connection_ciphertext FROM jc_databases WHERE id=${id}`;if(!rows[0])return NextResponse.json({error:"Database not found."},{status:404});return NextResponse.json({uri:decrypt(rows[0].connection_ciphertext)});}catch(e){return NextResponse.json({error:e instanceof Error?e.message:"Could not retrieve credentials."},{status:401});}}

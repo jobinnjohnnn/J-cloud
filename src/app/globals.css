@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #080A07; --card: #141810; --secondary: #1B2016;
+  --olive: #667A35; --lime: #B5E66A; --text: #F5F5F0;
+  --muted: #A5AA9A; --border: #30382A;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: Arial, Helvetica, sans-serif; }
+button, input, textarea, select { font: inherit; }
+::selection { background: #667A35; color: #fff; }
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; }
+.muted { color: var(--muted); }
+.field { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; background: #0c100a; color: var(--text); outline: none; }
+.field:focus { border-color: var(--olive); box-shadow: 0 0 0 3px #667a3526; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 650; transition: .18s ease; }
+.btn-primary { background: var(--lime); color: #11150c; }
+.btn-primary:hover { background: #c6f17b; transform: translateY(-1px); }
+.btn-quiet { background: #20271a; color: var(--text); border: 1px solid var(--border); }
+.btn-quiet:hover { border-color: var(--olive); background: #252e1b; }
+.nav-link { display:flex; align-items:center; gap:11px; padding:10px 12px; border-radius:10px; color:var(--muted); font-size:13px; transition:.18s; }
+.nav-link:hover,.nav-link.active { background:#222a1a; color:var(--text); }
+.nav-link.active { box-shadow: inset 2px 0 var(--lime); }

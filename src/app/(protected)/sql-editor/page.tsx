@@ -1,0 +1,3 @@
+import { controlDb,ensureSchema } from "@/lib/db"; import { SqlEditor } from "@/components/sql-editor";
+export const dynamic="force-dynamic";
+export default async function SqlPage(){await ensureSchema();const dbs=await controlDb()`SELECT id,name FROM jc_databases ORDER BY name`;return <div><p className="text-xs uppercase tracking-[.2em] text-[#B5E66A]">Query workspace</p><h1 className="mt-2 text-3xl font-semibold">SQL Editor</h1><p className="mt-2 mb-7 text-sm muted">Run SQL on a selected database through the authenticated server.</p><SqlEditor databases={dbs.map(d=>({id:d.id,name:d.name}))}/></div>}
